@@ -3,7 +3,7 @@ pipeline {
 
     tools {
         jdk 'JDK21'
-        maven 'Maven3.9.9'
+        maven 'Maven3.9.16'
     }
 
     stages {
@@ -11,7 +11,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/your-username/your-repository.git'
+                    url: 'https://github.com/Savita-Nalawade/Devops_CICD.git'
             }
         }
 
