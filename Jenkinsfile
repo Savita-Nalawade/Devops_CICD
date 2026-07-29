@@ -10,7 +10,7 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                git branch: 'main',
+                git branch: 'dev',
                     url: 'https://github.com/Savita-Nalawade/Devops_CICD.git'
             }
         }
