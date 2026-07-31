@@ -11,14 +11,14 @@ pipeline {
         stage('Code Compilation') {
                     steps {
                         echo 'Code Compilation is In Progress!'
-                        sh 'mvn clean compile'
+                        sh 'mvn compile'
                         echo 'Code Compilation is Completed Successfully!'
                     }
                 }
         stage('Code QA Execution') {
                     steps {
                         echo 'JUnit Test Case Check in Progress!'
-                        sh 'mvn clean test'
+                        sh 'mvn test'
                         echo 'JUnit Test Case Check Completed!'
                     }
                 }
@@ -26,7 +26,7 @@ pipeline {
         stage('Code Package') {
                      steps {
                          echo 'Creating WAR Artifact'
-                         sh 'mvn clean package'
+                         sh 'mvn package'
                          echo 'Artifact Creation Completed'
                      }
                  }
