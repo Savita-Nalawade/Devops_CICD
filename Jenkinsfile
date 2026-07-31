@@ -8,18 +8,28 @@ pipeline {
 
     stages {
 
-        stage('Checkout') {
-            steps {
-                git branch: 'dev',
-                    url: 'https://github.com/Savita-Nalawade/Devops_CICD.git'
-            }
-        }
+        stage('Code Compilation') {
+                    steps {
+                        echo 'Code Compilation is In Progress!'
+                        sh 'mvn clean compile'
+                        echo 'Code Compilation is Completed Successfully!'
+                    }
+                }
+        stage('Code QA Execution') {
+                    steps {
+                        echo 'JUnit Test Case Check in Progress!'
+                        sh 'mvn clean test'
+                        echo 'JUnit Test Case Check Completed!'
+                    }
+                }
 
-        stage('Build') {
-            steps {
-                sh 'mvn clean package'
-            }
-        }
+        stage('Code Package') {
+                     steps {
+                         echo 'Creating WAR Artifact'
+                         sh 'mvn clean package'
+                         echo 'Artifact Creation Completed'
+                     }
+                 }
 
         stage('Run Application') {
             steps {
