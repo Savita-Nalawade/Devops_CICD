@@ -36,7 +36,7 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 echo "Starting Building Docker Image"
-                sh 'docker build -t $DOCKERHUB_USERNAME/$IMAGE_NAME:${BUILD_NUMBER} .'
+                sh 'docker build -t $DOCKERHUB_USERNAME/$IMAGE_NAME:latest .'
                 echo 'Docker Image Build Completed'
             }
         }
