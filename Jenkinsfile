@@ -46,10 +46,11 @@ pipeline {
                          withCredentials([usernamePassword(
                                      credentialsId: 'dockerhubCred',
                                      usernameVariable: 'DOCKERHUB_USERNAME',
-                                     passwordVariable: 'PASSWORD'
+                                     passwordVariable: 'DOCKER_PASS'
                                  )])
                          {
-                         sh 'docker login docker.io -u $DOCKERHUB_USERNAME -p ${dockerhubCred}'
+                         sh 'echo "$DOCKER_PASS" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin'
+                         //sh 'docker login docker.io -u $DOCKERHUB_USERNAME -p ${dockerhubCred}'
                          echo "Push Docker Image to DockerHub : In Progress"
                          sh 'docker push $DOCKERHUB_USERNAME/$IMAGE_NAME:latest'
                          echo "Image is pushed to DockerHub successfully"
