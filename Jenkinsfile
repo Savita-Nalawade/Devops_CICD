@@ -5,6 +5,10 @@ pipeline {
         jdk 'JDK21'
         maven 'Maven3.9.16'
     }
+    environment {
+        DOCKERHUB_USERNAME = "savitanalawade"
+        IMAGE_NAME = "docker-image"
+    }
 
     stages {
 
@@ -29,6 +33,24 @@ pipeline {
                         sh 'mvn test'
                     }
                 }
+        stage('Build Docker Image') {
+            steps {
+                echo "Starting Building Docker Image"
+                sh 'docker build -t $DOCKERHUB_USERNAME/$IMAGE_NAME:${BUILD_NUMBER} .'
+                echo 'Docker Image Build Completed'
+            }
+        }
+        stage(' Docker-image push to Docker Hub') {
+                   steps {
+                      script {
+                         withCredentials([string(credentialsId: 'dockerhubCred', variable: 'dockerhubCred')]){
+                         sh 'docker login docker.io -u $DOCKERHUB_USERNAME -p ${dockerhubCred}'
+                         echo "Push Docker Image to DockerHub : In Progress"
+                         sh 'docker push $DOCKERHUB_USERNAME/$IMAGE_NAME:latest'
+                         echo "Image is pushed to DockerHub successfully"
+                         }
+                      }
+                    }
     }
 
     post {
