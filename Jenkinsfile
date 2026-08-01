@@ -43,7 +43,7 @@ pipeline {
         stage(' Docker-image push to Docker Hub') {
                    steps {
                       script {
-                         withCredentials([string(credentialsId: 'dockerhubCred', variable: 'dockerhubCred')]){
+                         withCredentials([(credentialsId: 'dockerhubCred', variable: 'dockerhubCred')]){
                          sh 'docker login docker.io -u $DOCKERHUB_USERNAME -p ${dockerhubCred}'
                          echo "Push Docker Image to DockerHub : In Progress"
                          sh 'docker push $DOCKERHUB_USERNAME/$IMAGE_NAME:latest'
