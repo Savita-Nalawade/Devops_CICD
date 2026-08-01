@@ -24,11 +24,11 @@ pipeline {
                      }
                  }
 
-        stage('Run Application') {
-            steps {
-                sh 'java -jar target/*.jar'
-            }
-        }
+        stage('Unit Tests') {
+                    steps {
+                        sh 'mvn test'
+                    }
+                }
     }
 
     post {
