@@ -36,7 +36,7 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 echo "Starting Building Docker Image"
-                sh 'docker build -t $DOCKERHUB_USERNAME/$IMAGE_NAME:${env.BUILD_NUMBER} .'
+                sh 'docker build -t $DOCKERHUB_USERNAME/$IMAGE_NAME:${BUILD_NUMBER} .'
                 echo 'Docker Image Build Completed'
             }
         }
@@ -52,7 +52,7 @@ pipeline {
                          sh 'echo "$DOCKER_PASS" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin'
                          //sh 'docker login docker.io -u $DOCKERHUB_USERNAME -p ${dockerhubCred}'
                          echo "Push Docker Image to DockerHub : In Progress"
-                         sh 'docker push $DOCKERHUB_USERNAME/$IMAGE_NAME:${env.BUILD_NUMBER}'
+                         sh 'docker push $DOCKERHUB_USERNAME/$IMAGE_NAME:${BUILD_NUMBER}'
                          echo "Image is pushed to DockerHub successfully"
                          }
                       }
