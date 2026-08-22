@@ -63,11 +63,16 @@ pipeline {
 
         stage('Push to ECR') {
                     steps {
+                        withCredentials([
+                            [$class: 'AmazonWebServicesCredentialsBinding',
+                             credentialsId: 'aws-creds']
+                        ])
                         sh """
                             aws ecr get-login-password --region ${AWS_REGION} |
                             docker login --username AWS --password-stdin ${ECR_REPO}
 
                             docker push ${ECR_REPO}:${BUILD_NUMBER}
+                            echo "Image is pushed to AWS ECR successfully"
                         """
                     }
                 }
