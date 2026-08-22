@@ -39,6 +39,7 @@ pipeline {
             steps {
                 echo "Starting Building Docker Image"
                 sh 'docker build -t $DOCKERHUB_USERNAME/$IMAGE_NAME:${BUILD_NUMBER} .'
+                sh ' docker build -t ${ECR_REPO}:${BUILD_NUMBER} .'
                 echo 'Docker Image Build Completed'
             }
         }
