@@ -6,8 +6,10 @@ pipeline {
         maven 'Maven3.9.16'
     }
     environment {
+        AWS_REGION = 'ap-south-1'
         DOCKERHUB_USERNAME = "savitanalawade"
         IMAGE_NAME = "docker-image"
+        ECR_REPO = "064338742809.dkr.ecr.ap-south-1.amazonaws.com/devops_cicd"
     }
 
     stages {
@@ -58,6 +60,17 @@ pipeline {
                       }
                     }
                    }
+
+        stage('Push to ECR') {
+                    steps {
+                        sh """
+                            aws ecr get-login-password --region ${AWS_REGION} |
+                            docker login --username AWS --password-stdin ${ECR_REPO}
+
+                            docker push ${ECR_REPO}:${BUILD_NUMBER}
+                        """
+                    }
+                }
     }
 
     post {
